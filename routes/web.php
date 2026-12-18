@@ -44,12 +44,12 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/home', function () {
-    return view('home');
-});
+Route::get('/home', function () use ($recipes) {
+    return view('home',['recipes' => $recipes]);
+}) ->name('home');
 
 Route::get('/recipes', function () use ($recipes) {
-    return view('recipes.index', ['recipesList' => $recipes]);
+    return view('recipes.index', ['recipes' => $recipes]);
 })->name('recipes.index');
 
 Route::get('/recipes/{slug}', function (string $slug) use ($recipes) {

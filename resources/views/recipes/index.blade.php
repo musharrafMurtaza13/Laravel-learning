@@ -145,9 +145,9 @@
             </form>
         </section>
 
-        @if (!empty($recipesList))
+        @if (!empty($recipes))
             <section class="recipe-list">
-                @foreach ($recipesList as $recipe)
+                @foreach ($recipes as $recipe)
                     <article class="recipe-card">
                         <h2>{{ $recipe['title'] }}</h2>
                         <p class="description">{{ $recipe['description'] }}</p>

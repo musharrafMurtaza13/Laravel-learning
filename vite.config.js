@@ -1,24 +1,28 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
 import tailwindcss from '@tailwindcss/vite';
+import Fonts from 'unplugin-fonts/vite';
 
 export default defineConfig({
     plugins: [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-            ],
         }),
         tailwindcss(),
+        Fonts({
+            bunny: {
+                families: [
+                    {
+                        name: 'Fraunces',
+                        weights: [600, 700],
+                    },
+                    {
+                        name: 'Instrument Sans',
+                        weights: [400, 500, 600, 700],
+                    },
+                ],
+            },
+        }),
     ],
-    server: {
-        watch: {
-            ignored: ['**/storage/framework/views/**'],
-        },
-    },
 });
