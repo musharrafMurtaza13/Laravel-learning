@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\RecipeController;
 use Illuminate\Support\Facades\Route;
 
 $recipes = [
@@ -40,24 +42,27 @@ $recipes = [
     ],
 ];
 
-Route::get('/', function () {
-    return view('welcome');
-});
 
-Route::get('/home', function () use ($recipes) {
-    return view('home',['recipes' => $recipes]);
-}) ->name('home');
+Route::get('/', HomeController::class)->name('home');
 
-Route::get('/recipes', function () use ($recipes) {
-    return view('recipes.index', ['recipes' => $recipes]);
-})->name('recipes.index');
+Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index');
 
-Route::get('/recipes/{slug}', function (string $slug) use ($recipes) {
-    $recipe = collect($recipes)->firstWhere('slug', $slug);
+Route::get('/recipes/{slug}', [RecipeController::class, 'show'])->name('recipes.show');
 
-    if (! $recipe) {
-        abort(404);
-    }
+// Route::get('/', function () use ($recipes) {
+//     return view('home',['recipes' => $recipes]);
+// }) ->name('home');
 
-    return view('recipes.show', ['recipe' => $recipe]);
-})->name('recipes.show');
+// Route::get('/recipes', function () use ($recipes) {
+//     return view('recipes.index', ['recipes' => $recipes]);
+// })->name('recipes.index');
+
+// Route::get('/recipes/{slug}', function (string $slug) use ($recipes) {
+//     $recipe = collect($recipes)->firstWhere('slug', $slug);
+
+//     if (! $recipe) {
+//         abort(404);
+//     }
+
+//     return view('recipes.show', ['recipe' => $recipe]);
+// })->name('recipes.show');
